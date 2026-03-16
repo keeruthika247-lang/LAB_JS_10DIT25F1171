@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Marks Processing Lab</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f5f5f5;
+    padding:40px;
+}
+
+.container{
+    background:#ffffff;
+    padding:25px;
+    border-radius:8px;
+    max-width:700px;
+    margin:auto;
+}
+
+h2{
+    margin-bottom:5px;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    margin-bottom:10px;
+    border-radius:6px;
+    border:1px solid #ccc;
+}
+
+button{
+    padding:10px 16px;
+    border:none;
+    border-radius:6px;
+    color:white;
+    cursor:pointer;
+}
+
+.step1{
+    background:#1e7e34;
+}
+
+.step2{
+    background:#1a73e8;
+}
+
+.clear{
+    background:#333;
+}
+
+.result{
+    margin-top:20px;
+    padding:15px;
+    background:#e9ecef;
+    border-radius:6px;
+}
+</style>
+</head>
+
+<body>
+
+  
+<div class="container">
+
+<h2>Marks Processing Lab</h2>
+<p>Enter marks (comma separated). Use Step 1 first, then Step 2.</p>
+
+<label>Marks (comma separated)</label>
+<input type="text" id="marks" placeholder="e.g. 60,45,80,30">
+
+<p>PASS rule: mark ≥ 50</p>
+
+<button class="step1" onclick="step1()">Step 1: Total & Average (DO-WHILE)</button>
+
+<button class="step2" onclick="step2()">Step 2: Count PASS/FAIL (FOR)</button>
+
+<button class="clear" onclick="clearResult()">Clear</button>
+
+<hr>
+
+<div class="result" id="result">
+Result will appear here
+</div>
+
+</div>
+
+<script>
+
+let marksArray=[];
+
+function step1(){
+
+let input=document.getElementById("marks").value;
+
+marksArray=input.split(",");
+
+let i=0;
+let total=0;
+
+do{
+    total += Number(marksArray[i]);
+    i++;
+}while(i < marksArray.length);
+
+let avg=total/marksArray.length;
+
+document.getElementById("result").innerHTML=
+"Total Marks: "+total+"<br>Average: "+avg.toFixed(2);
+
+}
+
+function step2(){
+
+let pass=0;
+let fail=0;
+
+for(let i=0;i<marksArray.length;i++){
+
+if(Number(marksArray[i])>=50){
+pass++;
+}
+else{
+fail++;
+}
+
+}
+
+document.getElementById("result").innerHTML+=
+"<br><br>Pass: "+pass+
+"<br>Fail: "+fail;
+
+}
+
+function clearResult(){
+
+document.getElementById("marks").value="";
+document.getElementById("result").innerHTML="Result will appear here";
+
+}
+
+</script>
+
+</body>
+</html>
